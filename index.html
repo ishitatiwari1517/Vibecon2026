@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIBECON — Where Builders Collide | Polaris × YC × Emergent</title>
+  <meta name="description" content="VIBECON is the premier tech conference by Polaris School of Technology in collaboration with Y Combinator and Emergent. April 16–17, 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="loader-logo">VIBECON</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <div class="loader-tagline">Crafting your experience<span class="loader-dots"></span></div>
+    </div>
+    <div class="loader-grid"></div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">VIBECON</a>
+      <div class="nav-links">
+        <button class="nav-btn" onclick="openSchedule('day1')">
+          <span class="nav-btn-dot day1-dot"></span>Day 1
+        </button>
+        <button class="nav-btn" onclick="openSchedule('day2')">
+          <span class="nav-btn-dot day2-dot"></span>Day 2
+        </button>
+        <button class="nav-btn" onclick="openCampusMap()">Campus Map</button>
+        <div class="nav-divider"></div>
+        <a href="https://wa.me/1234567890" target="_blank" class="nav-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.103 1.524 5.832L0 24l6.336-1.5A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.37-.22-3.76.89.952-3.662-.24-.38A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Updates
+        </a>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="nav-btn" onclick="openSchedule('day1'); toggleMobileMenu()">Day 1 — Apr 16</button>
+      <button class="nav-btn" onclick="openSchedule('day2'); toggleMobileMenu()">Day 2 — Apr 17</button>
+      <button class="nav-btn" onclick="openCampusMap(); toggleMobileMenu()">Campus Map</button>
+      <a href="https://wa.me/1234567890" target="_blank" class="nav-cta mobile-cta">Join WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <!-- Animated background layers -->
+    <div class="aurora-wrap">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+    </div>
+    <canvas id="grid-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-date-badge">April 16–17, 2026</span>
+        <span class="hero-venue-badge"> Polaris School of Technology</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-word">VIBE</span><span class="hero-word gradient-text">CON</span>
+      </h1>
+      <p class="hero-subtitle">Where builders, creators,<br class="desktop-br"> and thinkers <em>collide</em></p>
+      <p class="hero-collab">
+        <span class="collab-yc">Y Combinator</span>
+        <span class="collab-sep">×</span>
+        <span class="collab-em">Emergent</span>
+        <span class="collab-sep">×</span>
+        <span class="collab-po">Polaris</span>
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">
+          Explore the Journey
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="openSchedule('day1')">Full Schedule</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">2</span><span class="stat-label">Days</span></div>
+        <div class="stat-line"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Teams</span></div>
+        <div class="stat-line"></div>
+        <div class="stat"><span class="stat-num">20</span><span class="stat-label">Sessions</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue">
+      <div class="mouse-icon">
+        <div class="mouse-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY SWITCHER + TIMELINE SECTION -->
+  <section id="timeline" class="timeline-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Event Journey</p>
+      <h2 class="section-title">The <span class="gradient-text">Experience</span> Unfolds</h2>
+      <p class="section-sub">Every moment, every session — scroll through the full VIBECON story</p>
+    </div>
+    <div class="day-filter-bar" id="day-filter-bar">
+      <button class="day-filter-btn active" id="filter-all" onclick="filterTimeline('all')">All Sessions</button>
+      <button class="day-filter-btn" id="filter-day1" onclick="filterTimeline('day1')">
+        <span class="dot-indicator" style="background:#60a5fa"></span>Day 1 — Apr 16
+      </button>
+      <button class="day-filter-btn" id="filter-day2" onclick="filterTimeline('day2')">
+        <span class="dot-indicator" style="background:#a78bfa"></span>Day 2 — Apr 17
+      </button>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline-spine"></div>
+      <div class="timeline-container" id="timeline-container">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP SECTION -->
+  <section id="whatsapp" class="whatsapp-section">
+    <div class="wa-glow-ring"></div>
+    <div class="wa-inner">
+      <div class="wa-badge">Live Updates</div>
+      <div class="wa-icon-wrap">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.103 1.524 5.832L0 24l6.336-1.5A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.37-.22-3.76.89.952-3.662-.24-.38A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </div>
+      </div>
+      <h2 class="wa-title">Stay in the<br><span class="gradient-text-green">loop</span></h2>
+      <p class="wa-desc">Join the official VIBECON WhatsApp channel for real-time updates, flash announcements, and behind-the-scenes moments.</p>
+      <a href="https://wa.me/1234567890" target="_blank" class="wa-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.103 1.524 5.832L0 24l6.336-1.5A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.37-.22-3.76.89.952-3.662-.24-.38A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Join WhatsApp Group
+      </a>
+      <p class="wa-note">🔔 Instant updates · Exclusive drops · Connect with attendees</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">VIBECON</div>
+      <p class="footer-sub">Where builders, creators, and thinkers collide</p>
+      <div class="footer-partners">
+        <span>Polaris School of Technology</span>
+        <span class="fp-dot">·</span>
+        <span>Y Combinator</span>
+        <span class="fp-dot">·</span>
+        <span>Emergent</span>
+      </div>
+      <p class="footer-copy">© 2026 VIBECON. April 16–17, Pune.</p>
+    </div>
+  </footer>
+
+  <!-- SCHEDULE MODAL -->
+  <div id="schedule-modal" class="modal-overlay" onclick="handleOverlayClick(event,'schedule-modal')">
+    <div class="modal-panel schedule-panel">
+      <div class="modal-header">
+        <div class="schedule-tabs">
+          <button class="sched-tab active" id="tab-day1" onclick="switchScheduleTab('day1')">
+            <span class="tab-dot" style="background:#60a5fa"></span>Day 1 — Apr 16
+          </button>
+          <button class="sched-tab" id="tab-day2" onclick="switchScheduleTab('day2')">
+            <span class="tab-dot" style="background:#a78bfa"></span>Day 2 — Apr 17
+          </button>
+        </div>
+        <button class="modal-close" onclick="closeModal('schedule-modal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="schedule-body" id="schedule-body"></div>
+    </div>
+  </div>
+
+  <!-- EVENT DETAIL MODAL -->
+  <div id="event-modal" class="modal-overlay" onclick="handleOverlayClick(event,'event-modal')">
+    <div class="modal-panel event-panel">
+      <button class="modal-close float-close" onclick="closeModal('event-modal')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="event-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- CAMPUS MAP MODAL -->
+  <div id="campus-modal" class="modal-overlay" onclick="handleOverlayClick(event,'campus-modal')">
+    <div class="modal-panel campus-panel">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-panel-title">Campus <span class="gradient-text">Map</span></h2>
+          <p class="modal-panel-sub">Navigate across event venues</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('campus-modal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="campus-modal-grid" id="campus-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION MODAL -->
+  <div id="nav-modal" class="modal-overlay" onclick="handleOverlayClick(event,'nav-modal')">
+    <div class="modal-panel nav-panel">
+      <button class="modal-close float-close" onclick="closeModal('nav-modal')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="nav-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
